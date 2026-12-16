@@ -90,15 +90,15 @@ details>summary::before{content:"▸";color:var(--main)}details[open]>summary::b
 .ov{position:fixed;inset:0;background:rgba(3,9,15,.72);overflow:auto;-webkit-overflow-scrolling:touch}
 .ovB{max-width:760px;margin:24px auto 40px;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:16px;font-size:15px}
 #repedov h3{font-size:17px;margin:16px 0 4px;border-top:1px solid var(--line);padding-top:12px}
-.sumG{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.sumG>div{border:1px solid var(--line);border-radius:2px;padding:10px 12px}.sumG span{display:block;font-size:14px;color:var(--sub)}.sumG b{font-size:26px}
+
 .ngB{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;font-size:15px}.ngB b{flex:1 1 auto}
 #offbar{position:fixed;left:12px;right:12px;bottom:76px;z-index:55;max-width:720px;margin:0 auto;background:var(--card);border:2px solid var(--warn);border-radius:2px;padding:10px 14px}
 @media(min-width:1000px){
  .inG{display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:12px;align-items:start}
- .bnG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;align-items:start}
+
  .item{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0 14px;align-items:center}.item .q{margin:0}.item .hint{grid-column:1/-1;grid-row:2}.item .detail{grid-column:1/-1}
 }
-@media(max-width:700px){.sumG{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{flex-direction:column;gap:0;font-size:14px;min-height:56px}.tab .zbadge{position:absolute;top:2px;left:calc(50% + 8px);font-size:13px;padding:0 5px;min-width:18px;line-height:18px}
+@media(max-width:700px){.tab{flex-direction:column;gap:0;font-size:14px;min-height:56px}.tab .zbadge{position:absolute;top:2px;left:calc(50% + 8px);font-size:13px;padding:0 5px;min-width:18px;line-height:18px}
  .hTop{gap:6px;padding:4px 10px;flex-wrap:wrap}.hTop h1{flex:1 1 100%;font-size:16px}#syncbar{flex:1}.hTop .sp{display:none}.hBtn{padding:0 10px}.ubtn{width:44px}main{padding:10px 10px 100px}.progress{padding:8px 10px;gap:8px}.progress button{padding:6px 12px}.item .q{align-items:flex-start}}
 </style>
 </head>
@@ -129,7 +129,7 @@ details>summary::before{content:"▸";color:var(--main)}details[open]>summary::b
     </button>
     <button class="tab" id="tab-bunseki" onclick="showPage('bunseki')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="20" x2="5" y2="14"/><line x1="12" y1="20" x2="12" y2="9"/><line x1="19" y1="20" x2="19" y2="4"/><line x1="3" y1="20" x2="21" y2="20"/></svg>
-      <span>集計</span>
+      <span>完了記録</span>
     </button>
     <button class="tab" id="tab-config" onclick="showPage('config')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -293,32 +293,22 @@ details>summary::before{content:"▸";color:var(--main)}details[open]>summary::b
 
 <div id="page-bunseki" style="display:none">
   <div class="card">
-    <h2>集計（全端末合算）</h2>
+    <h2 id="bn_arch_title">直し終わった指摘</h2>
     <div class="note" id="bn_sync" style="margin-bottom:8px;">このタブを開くと自動で最新データに更新されます。</div>
-    <div id="bn_summary"></div>
-    <div class="actions"><button class="a-back" onclick="syncNow(false)">最新データに更新</button></div>
-  </div>
-  <div class="bnG">
-  <div class="card"><h2>区分別 指摘件数</h2><div id="bn_cats"></div></div>
-  <div class="card"><details><summary class="dsum">共通基本項目 指摘ランキング（上位10）</summary><div id="bn_items_c" style="margin-top:8px;"></div></details></div>
-  <div class="card"><details><summary class="dsum">工種別重点項目 指摘ランキング（上位10）</summary><div id="bn_items_m" style="margin-top:8px;"></div></details></div>
-  <div class="card"><details><summary class="dsum">現場別 指摘件数</summary><div id="bn_sites" style="margin-top:8px;"></div></details></div>
-  <div class="card"><details><summary class="dsum">月別推移（回数／指摘件数）</summary><div id="bn_months" style="margin-top:8px;"></div>
-    <div class="actions"><button class="a-copy" onclick="exportLedgerCSV()">分析データをExcel出力（CSV）</button></div>
-  </details></div>
-  </div>
-  <div class="card">
-    <h2 id="bn_arch_title">アーカイブ（完了済みの是正案件）</h2>
+    <div id="bn_only"></div>
     <div style="display:flex; gap:8px;">
-      <select id="archY" onchange="renderArchive()" style="flex:1;"></select>
-      <select id="archM" onchange="renderArchive()" style="flex:1;"></select>
+      <select id="archY" onchange="renderArchive()" style="flex:1;" aria-label="年"></select>
+      <select id="archM" onchange="renderArchive()" style="flex:1;" aria-label="月"></select>
+    </div>
+    <div class="actions">
+      <button class="a-copy" onclick="printArchive()">写真つきで印刷・PDFにする</button>
     </div>
     <div id="bn_archive" style="margin-top:8px;"></div>
-    <div class="actions">
-      <button class="a-copy" onclick="printArchive()">アーカイブ出力（PDF）</button>
-      <button class="a-copy" onclick="exportArchiveCSV()">Excel出力（CSV）</button>
-    </div>
-    <div class="note">※完了した案件は自動でここに月ごとに保管されます。年・月を選んで閲覧・出力できます。</div>
+  </div>
+  <div class="card">
+    <h2>回数・指摘の集計</h2>
+    <div class="note">回数・指摘の多い項目・月ごとの数・エクセル（CSV）は、NAGISA の「安全パトロール」の下にあります。</div>
+    <div class="actions"><button class="a-back" onclick="ngBack()">NAGISA へ</button></div>
   </div>
 </div>
 
@@ -447,7 +437,7 @@ details>summary::before{content:"▸";color:var(--main)}details[open]>summary::b
       ② 報告書ごとに是正後の写真を確認し「<b>まとめて承認して ○○ へ完了報告</b>」を1回タップ（報告書内の全指摘を一括承認）<br>
       ③ 上司と担当者へ完了通知が1通ずつ自動送信されます（報告先の役職は設定タブで変更可）<br>
       ④ 上司の方は、届いた【是正完了報告】通知の「<b>承認する</b>」を押すと、その場で承認できます（承認記録が全端末に共有され、点検者へ【上司承認】が通知されます）<br>
-      ④ 完了した案件は「集計」タブのアーカイブへ自動で移動します
+      ④ 完了した案件は「完了記録」タブへ自動で移動します
       </div>
     </details>
 
@@ -459,9 +449,10 @@ details>summary::before{content:"▸";color:var(--main)}details[open]>summary::b
       </div>
     </details>
 
-    <details><summary style="font-weight:bold;  padding:8px 0; cursor:pointer;">集計・アーカイブを見る</summary>
+    <details><summary style="font-weight:bold;  padding:8px 0; cursor:pointer;">完了した記録を写真つきで印刷する・集計を見る</summary>
       <div style="padding:4px 0 8px;">
-      「集計」タブで、パトロール回数・指摘件数・是正完了率・平均是正日数などのKPI、区分別（共通／工種別／月間重点／項目外）・項目別・現場別・月別の傾向が見られます。完了した是正案件は下部のアーカイブに保管されます
+      <b>「完了記録」タブ</b>で年と月を選び、「写真つきで印刷・PDFにする」を押します。<br>
+      回数・指摘の多い項目・現場ごと・月ごとの集計とエクセル（CSV）は、<b>NAGISA の「安全パトロール」</b>の下にあります
       </div>
     </details>
 
@@ -660,18 +651,20 @@ function ngGo(a, again){
   }else if(!document.getElementById("tanto").value) fillTanto();
   if(!ngBusy()) inspPrev = inspRead();
   NG.only = p ? p.id : "";
-  if(a.role) setRole(a.role==="fix" ? "fix" : "pat");
+  if(pg==="bunseki") archAsk = /^\d{4}(-\d{2})?$/.test(a.role||"") ? a.role : "";   // 完了記録は、NAGISA で選んだ年・月で開く
+  else if(a.role) setRole(a.role==="fix" ? "fix" : "pat");
   showPage(pg);
   if(a.role==="rep"){ const s = document.getElementById("repSel"), q = s.closest("details"); q.open = true; q.scrollIntoView({block:"start"}); }
   updateNotifBadge();
 }
 // NAGISA から開いたタブは閉じて戻る（点検の途中ならブラウザが聞く）。直接開いたときは NAGISA を開く
 function ngBack(){ if(window.opener && !window.opener.closed) window.close(); else window.open(NG_OK[0], "_blank"); }
-// NAGISA へ渡す一覧。写真・指摘の本文・チェックの中身は渡さない
+// NAGISA へ渡す一覧。集計は NAGISA で出すので、区分・指摘と是正の本文・直した日（fd・fc）・承認した日（ad）も渡す。写真とチェックの中身は渡さない
 function ngSum(){
   if(!syncAt) return;
-  ngSend({t:"anp-sum", d:{
-    ledger: ledger.map(z=>({id:z.id, repId:z.repId, gid:z.gid, site:z.site, ptype:z.ptype, date:z.date, inspector:z.inspector, item:z.item, deadline:z.deadline, status:z.status})),
+  ngSend({t:"anp-sum", d:{ v:2,
+    ledger: ledger.map(z=>({id:z.id, repId:z.repId, gid:z.gid, site:z.site, ptype:z.ptype, date:z.date, inspector:z.inspector, tanto:z.tanto, cat:itemCat(z), item:z.item, comment:z.comment, deadline:z.deadline, status:z.status,
+      fd:z.fix?z.fix.date:"", fc:z.fix?z.fix.comment:"", ad:z.approved?z.approved.date:""})),
     reports: lsGet("anpat_reports", []).filter(r=>!r.kind).map(r=>({id:r.id, gid:r.gid, date:r.date, site:r.site, ptype:r.ptype, inspector:r.inspector, ng:r.ng}))
   }});
 }
@@ -2236,7 +2229,7 @@ async function xlShare(){
   catch(e){ if(e && e.name!=="AbortError") alert("共有できませんでした。「保存」をお使いください。"); }
 }
 
-// ===== 集計・傾向分析 =====
+// ===== 完了記録（集計は 2026.12.16 に NAGISA へ移した。部長「集計はNAGISA側へ移行できないか？」） =====
 // 指摘の区分（共通／工種別／月間重点）。旧データは項目名からマスタ照合で判定
 function itemCat(z){
   if(z.cat) return z.cat;
@@ -2245,63 +2238,11 @@ function itemCat(z){
   if(masters.modules.some(m=>m.items.includes(z.item))) return "工種別";
   return "その他";
 }
-function bnBar(label, count, max, color){
-  const w = max? Math.round(count/max*100) : 0;
-  return `<div style="margin:6px 0;"><div style="font-size:14px;line-height:1.4;">${escH(label)}（${count}）</div>
-    <div style="background:var(--line);height:14px;"><div style="width:${w}%;height:14px;background:${color};"></div></div></div>`;
-}
-function renderBunseki(){
-  const reports = lsGet("anpat_reports", []).filter(r=>!r.kind); // 通知データは集計から除外
-  const todayS = ymd();
-  const done = ledger.filter(z=>z.status==="完了");
-  const over = ledger.filter(z=>z.status!=="完了" && z.deadline<todayS).length;
-  const days = done.filter(z=>z.fix).map(z=>Math.max(0, Math.round((new Date(z.fix.date)-new Date(z.date))/86400000)));
-  const avg = days.length? (days.reduce((a,b)=>a+b,0)/days.length).toFixed(1) : "-";
-  const rate = ledger.length? Math.round(done.length/ledger.length*100) : 0;
-  document.getElementById("bn_summary").innerHTML =
-    '<div class="sumG">' +
-    [["パトロール回数（確定済）", reports.length+" 回"],
-     ["指摘件数（要是正）", ledger.length+" 件"],
-     ["是正完了率", rate+" %"],
-     ["平均是正日数", avg+" 日"],
-     ["期限超過（未完了）", over+" 件"]].map(x=>
-      `<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("") +
-    '</div>';
-  const cnt = (arr, key)=>{ const m={}; arr.forEach(z=>{ const k=key(z)||"（不明）"; m[k]=(m[k]||0)+1; }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); };
-  // 区分別（共通／工種別／月間重点）
-  const catColors = {"共通":"var(--main)", "工種別":"var(--warn)", "月間重点":"var(--ok)", "その他":"var(--na)"};
-  const cats = cnt(ledger, z=>itemCat(z));
-  const maxC = cats.length? cats[0][1] : 0;
-  document.getElementById("bn_cats").innerHTML = cats.length?
-    cats.map(e=>bnBar(e[0], e[1], maxC, catColors[e[0]]||"var(--na)")).join("") : '<div class="note">まだデータがありません。</div>';
-  // 共通基本項目のランキング
-  const itemsC = cnt(ledger.filter(z=>itemCat(z)==="共通"), z=>z.item).slice(0,10);
-  const maxIC = itemsC.length? itemsC[0][1] : 0;
-  document.getElementById("bn_items_c").innerHTML = itemsC.length?
-    itemsC.map(e=>bnBar(e[0], e[1], maxIC, "var(--main)")).join("") : '<div class="note">まだデータがありません。</div>';
-  // 工種別重点項目のランキング
-  const itemsM = cnt(ledger.filter(z=>itemCat(z)==="工種別"), z=>z.item).slice(0,10);
-  const maxIM = itemsM.length? itemsM[0][1] : 0;
-  document.getElementById("bn_items_m").innerHTML = itemsM.length?
-    itemsM.map(e=>bnBar(e[0], e[1], maxIM, "var(--warn)")).join("") : '<div class="note">まだデータがありません。</div>';
-  const sites = cnt(ledger, z=>siteShow(z)); // 書き方の違う同じ工事は1つに
-  const maxS = sites.length? sites[0][1] : 0;
-  document.getElementById("bn_sites").innerHTML = sites.length?
-    sites.map(e=>bnBar(e[0], e[1], maxS, "var(--warn)")).join("") : '<div class="note">まだデータがありません。</div>';
-  const mAll = {};
-  reports.forEach(r=>{ const k=(r.date||"").slice(0,7); if(k){ (mAll[k]=mAll[k]||{p:0,n:0}).p++; } });
-  ledger.forEach(z=>{ const k=(z.date||"").slice(0,7); if(k){ (mAll[k]=mAll[k]||{p:0,n:0}).n++; } });
-  const months = Object.keys(mAll).sort();
-  const maxM = Math.max(1, ...months.map(k=>Math.max(mAll[k].p, mAll[k].n)));
-  document.getElementById("bn_months").innerHTML = months.length?
-    months.map(k=>bnBar(k+"　パトロール", mAll[k].p, maxM, "var(--main)") + bnBar(k+"　指摘", mAll[k].n, maxM, "var(--ng)")).join("")
-    : '<div class="note">まだデータがありません。</div>';
-  // アーカイブ（完了・承認済／月ごとに年間保管）
-  renderArchive();
-}
+function renderBunseki(){ renderArchive(); }
 
 // ===== アーカイブ（月別・年間保管と出力） =====
-function archList(){ return ledger.filter(z=>z.status==="完了"); }
+let archAsk = "";
+function archList(){ return ledger.filter(z=>z.status==="完了" && (!ngP(NG.only) || pidOf(z)===NG.only)); }
 function archMonth(z){ return String((z.approved && z.approved.date) || z.date || "").slice(0,7); }
 function archSelected(){
   const y = (document.getElementById("archY")||{}).value || "";
@@ -2319,18 +2260,22 @@ function renderArchive(){
   const years = [...new Set(all.map(z=>archMonth(z).slice(0,4)).filter(s=>/^\d{4}$/.test(s)))].sort().reverse();
   const curY = String(new Date().getFullYear());
   if(!years.includes(curY)) years.unshift(curY);
-  const prevY = selY.value, prevM = selM.value;
+  const ask = archAsk ? archAsk.slice(0,4) : selY.value;   // 台帳が届く前でも、頼まれた年は選べるようにしておく
+  if(ask && !years.includes(ask)){ years.push(ask); years.sort().reverse(); }
+  const prevY = archAsk ? archAsk.slice(0,4) : selY.value, prevM = archAsk ? archAsk.slice(5,7) : selM.value; archAsk = "";
   selY.innerHTML = years.map(y=>`<option value="${y}">${y}年</option>`).join("");
   if(years.includes(prevY)) selY.value = prevY;
   selM.innerHTML = '<option value="">1年分すべて</option>'
     + Array.from({length:12}, (_,i)=>`<option value="${String(i+1).padStart(2,"0")}">${i+1}月</option>`).join("");
   if(prevM) selM.value = prevM;
+  const zp = ngP(NG.only);
+  document.getElementById("bn_only").innerHTML = zp ? `<div class="ngB"><b>${escH(zp.n)} だけを出しています</b><button type="button" class="hBtn" onclick="NG.only='';renderArchive()">全部の現場</button></div>` : "";
   const y = selY.value, m = selM.value;
   const list = archSelected().sort((a,b)=>
     String(archMonth(b)).localeCompare(String(archMonth(a)))
     || String((b.approved||{}).date||"").localeCompare(String((a.approved||{}).date||"")));
   document.getElementById("bn_arch_title").textContent =
-    "アーカイブ（完了・承認済　" + y + "年" + (m? parseInt(m,10)+"月" : "・年間") + "　全" + list.length + "件）";
+    "直し終わった指摘　" + y + "年" + (m? parseInt(m,10)+"月" : "") + "　" + list.length + "件";
   const esc = s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   let html = "", curKey = "";
   list.forEach(z=>{
@@ -2387,22 +2332,6 @@ ${body}
   const w = window.open("", "_blank");
   if(!w){ alert("ポップアップがブロックされました。ブラウザの設定でこのサイトのポップアップを許可してください。"); return; }
   w.document.write(html); w.document.close();
-}
-function exportArchiveCSV(){
-  const y = document.getElementById("archY").value;
-  const m = document.getElementById("archM").value;
-  const list = archSelected().sort((a,b)=>String(archMonth(a)).localeCompare(String(archMonth(b))));
-  if(!list.length){ alert("この期間に完了した案件はありません。"); return; }
-  const head = ["完了月","指摘日","工事名","パトロール種別","点検者","現場担当者","区分","指摘事項","指摘内容","是正報告日","是正内容","承認日"];
-  const rows = list.map(z=>[
-    archMonth(z), z.date, z.site, z.ptype, z.inspector, z.tanto||"", itemCat(z), z.item, z.comment||"",
-    z.fix? z.fix.date : "", z.fix? (z.fix.comment||"") : "", z.approved? z.approved.date : ""
-  ]);
-  const csv = "﻿" + [head].concat(rows).map(r=>r.map(csvEsc).join(",")).join("\r\n");
-  const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
-  a.download = "安パト是正アーカイブ_" + y + (m? "-"+m : "_年間") + ".csv";
-  a.click(); URL.revokeObjectURL(a.href);
 }
 
 function backToInput(){
@@ -2620,9 +2549,9 @@ function renderZesei(){
   const role = document.getElementById("role").value;
   const wrap = document.getElementById("zlist");
   const act0 = ledger.filter(z=>z.status!=="完了"), zp = ngP(NG.only);
-  const active = zp ? act0.filter(z=>pidOf(z)===zp.id) : act0; // 完了分は集計タブのアーカイブへ
+  const active = zp ? act0.filter(z=>pidOf(z)===zp.id) : act0; // 完了分は「完了記録」タブへ
   const bar = zp ? `<div class="ngB"><b>${escH(zp.n)} だけを出しています</b><button type="button" class="hBtn" onclick="NG.only='';renderZesei()">全部の現場（${act0.length}件）</button></div>` : "";
-  if(!active.length){ wrap.innerHTML=bar+'<div class="note">未完了の是正案件はありません。完了した案件は「集計」タブのアーカイブで確認できます。</div>'; return; }
+  if(!active.length){ wrap.innerHTML=bar+'<div class="note">未完了の是正案件はありません。完了した案件は「完了記録」タブで見られます。</div>'; return; }
   const todayS = ymd();
   // 報告書単位にグループ化
   const groups = {}; const order = [];

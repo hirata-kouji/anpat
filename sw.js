@@ -1,4 +1,4 @@
-const C = "anpat-v4"; // 2026.12.16 NAGISA とのやりとりを足したので更新
+const C = "anpat-v5"; // 2026.12.16 集計を NAGISA へ移したので更新
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(ASSETS)));
